@@ -6,7 +6,7 @@
 int generate_key(uint8_t *buf, const size_t buflen);
 int generate_nonce(uint8_t *buf, const size_t buflen);
 
-void generate_keystream(uint8_t *key, uint8_t *nonce, uint8_t *keystream_buf);
+void generate_keystream(uint8_t *key, uint8_t *nonce, uint32_t counter, uint8_t *keystream_buf);
 
 int cc20(
     uint8_t *output,

@@ -24,8 +24,9 @@ int main() {
 
   
   const uint8_t str[] = "Really nice message.";
+  const uint8_t input[] = {0x42, 0x94, 0x86, 0x88, 0xbd, 0x42, 0x79, 0x7b, 0x39, 0x6c, 0xb8, 0x3f, 0xce, 0x45, 0x02, 0xb7, 0xa6, 0xb6, 0x91, 0xe9};
   uint8_t output[64] = {0};
-  if (cc20(output, key, nonce,(uint8_t *) str, sizeof(str)) < 0) {
+  if (cc20(output, key, nonce,(uint8_t *) input, sizeof(str)) < 0) {
     fprintf(stderr, "Encryption has failed...\n");
     return -1;
   }

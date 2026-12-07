@@ -121,7 +121,7 @@ void xor_keystream(
   }
 }
 
-void generate_keystream(uint8_t *key, uint8_t *nonce, uint8_t *keystream_buf) {
+void generate_keystream(uint8_t *key, uint8_t *nonce, uint32_t counter, uint8_t *keystream_buf) {
   // set up matrix
   uint32_t matrix[16] = {0};
   // set cell 0 - 3 (1 - 4) with constants
@@ -140,18 +140,12 @@ void generate_keystream(uint8_t *key, uint8_t *nonce, uint8_t *keystream_buf) {
       key,
       KEY_SIZE
   );
+  // TODO implement counter
 
   // set matrix cell 12 (13) with counter
   // set starting counter
   #define COUNTER_MATRIX_OFFSET 12
-  #define COUNTER_SIZE 4
-  uint8_t counter[] = {0x01, 0x00, 0x00, 0x00};
-  fill_matrix(
-      matrix,
-      COUNTER_MATRIX_OFFSET,
-      counter,
-      COUNTER_SIZE
-  );
+  matrix[COUNTER_MATRIX_OFFSET] = counter;
 
   // set matrix cell 13 - 15 (14 - 16) with nonce
   #define NONCE_MATRIX_OFFSET 13
@@ -163,8 +157,6 @@ void generate_keystream(uint8_t *key, uint8_t *nonce, uint8_t *keystream_buf) {
       NONCE_SIZE
   );
 
-  printf("Original Matrix contents\n");
-  print_matrix_contents(matrix);
 
   // mixing the matrix
   // make a copy of a matrix
@@ -194,16 +186,9 @@ void generate_keystream(uint8_t *key, uint8_t *nonce, uint8_t *keystream_buf) {
   // Add the original values from original matrix into cloned matrix
   add_matrix(matrix, original_matrix);
 
-  print_matrix_contents(matrix);
-
   // now convert the matrix into 64-byte keystream block
   matrix_to_keystream_blocks(keystream_buf, matrix);
 
-  printf("Keystream: ");
-
-  for (int i = 0; i < 64; i++) {
-    printf("%02x ", keystream_buf[i]);
-  }
 
   printf("\n");
 
@@ -219,10 +204,11 @@ int cc20(
   uint8_t keystream[64];
 
   size_t offset = 0;
-  uint32_t counter = 0;
+  uint32_t counter = 1;
 
   while (offset < plaintxt_len) {
-    generate_keystream(key, nonce, keystream);
+    // Optimize this
+    generate_keystream(key, nonce, counter, keystream);
 
     size_t block_size = plaintxt_len - offset;
 
@@ -237,3 +223,4 @@ int cc20(
 
   return 0;
 }
+
