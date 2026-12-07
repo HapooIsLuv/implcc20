@@ -6,7 +6,7 @@ CFLAGS = -Wall -Wextra -Iheaders
 TARGET = libimplcc20.a
 OBJECTS = src/implcc20.o
 
-TEST_SOURCE = src/main.c
+TEST_SOURCE = library_example/main.c
 TEST_BINARY = main
 
 all: $(TARGET)
