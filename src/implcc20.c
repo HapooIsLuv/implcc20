@@ -88,7 +88,7 @@ int generate_key(uint8_t *buf, const size_t buflen) {
     return -1;
   }
 
-  if (getrandom(buf, buflen, 0) < 0) {
+  if (getentropy(buf, buflen) < 0) {
     perror("getrandom");
     return -1;
   }
@@ -102,7 +102,7 @@ int generate_nonce(uint8_t *buf, const size_t buflen) {
     return -1;
   }
 
-  if (getrandom(buf, buflen, 0) < 0) {
+  if (getentropy(buf, buflen) < 0) {
     perror("getrandom");
     return -1;
   }
