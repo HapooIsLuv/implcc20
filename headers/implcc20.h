@@ -2,6 +2,7 @@
 #define IMPLCC20_H
 
 #include <stdint.h>
+#include <stddef.h>
 
 int generate_key(uint8_t *buf, const size_t buflen);
 int generate_nonce(uint8_t *buf, const size_t buflen);
