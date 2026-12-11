@@ -188,10 +188,6 @@ void generate_keystream(uint8_t *key, uint8_t *nonce, uint32_t counter, uint8_t 
 
   // now convert the matrix into 64-byte keystream block
   matrix_to_keystream_blocks(keystream_buf, matrix);
-
-
-  printf("\n");
-
 }
 
 int cc20(
