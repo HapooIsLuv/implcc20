@@ -215,7 +215,7 @@ int cc20(
     if (block_size > 64) { block_size = 64; }
 
     // xor the key stream with the message to get cypher
-    xor_keystream(plaintext + offset, keystream, ciphertext + offset, plaintxt_len);
+    xor_keystream(plaintext + offset, keystream, ciphertext + offset, block_size);
 
     offset += block_size;
     counter++; 
